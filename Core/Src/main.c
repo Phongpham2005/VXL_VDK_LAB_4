@@ -72,12 +72,10 @@ void Task_2_5s(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-// Trả về thời gian hệ thống thực tế tính bằng ms
 uint32_t get_time(void) {
     return system_tick_count;
 }
 
-// Bộ đệm vòng (Ring Buffer) truyền UART phi chặn (Non-blocking)
 #define UART_TX_BUF_SIZE 512
 static uint8_t uart_tx_buf[UART_TX_BUF_SIZE];
 static volatile uint16_t uart_tx_head = 0;
@@ -94,11 +92,9 @@ void UART_Flush(void) {
     }
 }
 
-// Chuyển hướng hàm printf ghi vào Ring Buffer phi chặn
 int __io_putchar(int ch) {
     uint16_t next = (uart_tx_head + 1) % UART_TX_BUF_SIZE;
     while (next == uart_tx_tail) {
-        // Buffer đầy, flush bớt ký tự ra UART
         UART_Flush();
     }
     uart_tx_buf[uart_tx_head] = (uint8_t)ch;
@@ -119,17 +115,14 @@ void Task_Heartbeat_LED(void) {
     HAL_GPIO_WritePin(Blinking_led_GPIO_Port, Blinking_led_Pin, led_state);
 }
 
-// 1. Task in ra timestamp mỗi 10ms
 void Task_Print_Time_10ms(void) {
     printf("Time 10ms: %lu ms\r\n", get_time());
 }
 
-// 2. Task chạy một lần (One-shot) với delay dài (thêm trước khi vào while)
 void Task_One_Shot_Demo(void) {
     printf("[ONE-SHOT TASK] Executed at timestamp: %lu ms\r\n", get_time());
 }
 
-// 3. 5 Task định kỳ yêu cầu của Lab 4 (0.5s, 1s, 1.5s, 2s, 2.5s)
 void Task_0_5s(void) { printf("Task 0.5s executed at timestamp: %lu ms\r\n", get_time()); }
 void Task_1_0s(void) { printf("Task 1.0s executed at timestamp: %lu ms\r\n", get_time()); }
 void Task_1_5s(void) { printf("Task 1.5s executed at timestamp: %lu ms\r\n", get_time()); }
@@ -180,22 +173,17 @@ int main(void)
   MX_IWDG_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-  // Khởi tạo bộ lập lịch
     SCH_Init();
 
     SCH_Add_Task(Task_Heartbeat_LED, 0, 1000);
-    // Đăng ký Task One-shot (sau 3 giây = 3000ms) để kiểm chứng thực thi đồng thời
     SCH_Add_Task(Task_One_Shot_Demo, 3000, 0);
 
-
-    // Đăng ký 5 Task định kỳ theo yêu cầu Lab 4: 0.5s, 1.0s, 1.5s, 2.0s, 2.5s
     SCH_Add_Task(Task_0_5s, 0, 500);
     SCH_Add_Task(Task_1_0s, 10, 1000);
     SCH_Add_Task(Task_1_5s, 20, 1500);
     SCH_Add_Task(Task_2_0s, 30, 2000);
     SCH_Add_Task(Task_2_5s, 40, 2500);
 
-    // Khởi động Timer 2 sau khi đã nạp xong toàn bộ task ban đầu (tránh lệch tick khởi động)
     HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
 
@@ -203,10 +191,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	 // Thực thi các tác vụ sẵn sàng trong hàng đợi
 	 SCH_Dispatch_Tasks();
-
-	 // Đẩy dữ liệu từ Ring Buffer ra UART phi chặn
 	 UART_Flush();
     /* USER CODE END WHILE */
 

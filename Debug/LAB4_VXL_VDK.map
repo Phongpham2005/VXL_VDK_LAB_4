@@ -3524,41 +3524,41 @@ LOAD c:/st/stm32cubeide_1.7.0/stm32cubeide/plugins/com.st.stm32cube.ide.mcu.exte
 LOAD c:/st/stm32cubeide_1.7.0/stm32cubeide/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346/tools/bin/../lib/gcc/arm-none-eabi/9.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a
 LOAD c:/st/stm32cubeide_1.7.0/stm32cubeide/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346/tools/bin/../lib/gcc/arm-none-eabi/9.3.1/thumb/v7-m/nofp\libgcc.a
 
-.debug_info     0x0000000000000000     0xe7e2
- .debug_info    0x0000000000000000     0x18e2 ./Core/Src/main.o
- .debug_info    0x00000000000018e2      0x479 ./Core/Src/scheduler.o
- .debug_info    0x0000000000001d5b      0xdd8 ./Core/Src/stm32f1xx_hal_msp.o
- .debug_info    0x0000000000002b33      0x7b9 ./Core/Src/stm32f1xx_it.o
- .debug_info    0x00000000000032ec      0xfa8 ./Core/Src/syscalls.o
- .debug_info    0x0000000000004294      0xa25 ./Core/Src/sysmem.o
- .debug_info    0x0000000000004cb9      0x2be ./Core/Src/system_stm32f1xx.o
- .debug_info    0x0000000000004f77       0x22 ./Core/Startup/startup_stm32f103c6ux.o
- .debug_info    0x0000000000004f99      0x74c ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o
- .debug_info    0x00000000000056e5      0xbbe ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o
- .debug_info    0x00000000000062a3      0x701 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
- .debug_info    0x00000000000069a4      0x2cb ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_iwdg.o
- .debug_info    0x0000000000006c6f      0x893 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
- .debug_info    0x0000000000007502     0x2c32 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.o
- .debug_info    0x000000000000a134     0x157f ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.o
- .debug_info    0x000000000000b6b3     0x312f ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.o
+.debug_info     0x0000000000000000     0xe7e1
+ .debug_info    0x0000000000000000     0x18e1 ./Core/Src/main.o
+ .debug_info    0x00000000000018e1      0x479 ./Core/Src/scheduler.o
+ .debug_info    0x0000000000001d5a      0xdd8 ./Core/Src/stm32f1xx_hal_msp.o
+ .debug_info    0x0000000000002b32      0x7b9 ./Core/Src/stm32f1xx_it.o
+ .debug_info    0x00000000000032eb      0xfa8 ./Core/Src/syscalls.o
+ .debug_info    0x0000000000004293      0xa25 ./Core/Src/sysmem.o
+ .debug_info    0x0000000000004cb8      0x2be ./Core/Src/system_stm32f1xx.o
+ .debug_info    0x0000000000004f76       0x22 ./Core/Startup/startup_stm32f103c6ux.o
+ .debug_info    0x0000000000004f98      0x74c ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o
+ .debug_info    0x00000000000056e4      0xbbe ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o
+ .debug_info    0x00000000000062a2      0x701 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
+ .debug_info    0x00000000000069a3      0x2cb ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_iwdg.o
+ .debug_info    0x0000000000006c6e      0x893 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
+ .debug_info    0x0000000000007501     0x2c32 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.o
+ .debug_info    0x000000000000a133     0x157f ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.o
+ .debug_info    0x000000000000b6b2     0x312f ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.o
 
-.debug_abbrev   0x0000000000000000     0x2053
- .debug_abbrev  0x0000000000000000      0x33e ./Core/Src/main.o
- .debug_abbrev  0x000000000000033e      0x1d6 ./Core/Src/scheduler.o
- .debug_abbrev  0x0000000000000514      0x1c8 ./Core/Src/stm32f1xx_hal_msp.o
- .debug_abbrev  0x00000000000006dc      0x176 ./Core/Src/stm32f1xx_it.o
- .debug_abbrev  0x0000000000000852      0x286 ./Core/Src/syscalls.o
- .debug_abbrev  0x0000000000000ad8      0x1bf ./Core/Src/sysmem.o
- .debug_abbrev  0x0000000000000c97      0x14e ./Core/Src/system_stm32f1xx.o
- .debug_abbrev  0x0000000000000de5       0x12 ./Core/Startup/startup_stm32f103c6ux.o
- .debug_abbrev  0x0000000000000df7      0x1ed ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o
- .debug_abbrev  0x0000000000000fe4      0x313 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o
- .debug_abbrev  0x00000000000012f7      0x1e8 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
- .debug_abbrev  0x00000000000014df      0x152 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_iwdg.o
- .debug_abbrev  0x0000000000001631      0x273 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
- .debug_abbrev  0x00000000000018a4      0x25e ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.o
- .debug_abbrev  0x0000000000001b02      0x266 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.o
- .debug_abbrev  0x0000000000001d68      0x2eb ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.o
+.debug_abbrev   0x0000000000000000     0x206b
+ .debug_abbrev  0x0000000000000000      0x356 ./Core/Src/main.o
+ .debug_abbrev  0x0000000000000356      0x1d6 ./Core/Src/scheduler.o
+ .debug_abbrev  0x000000000000052c      0x1c8 ./Core/Src/stm32f1xx_hal_msp.o
+ .debug_abbrev  0x00000000000006f4      0x176 ./Core/Src/stm32f1xx_it.o
+ .debug_abbrev  0x000000000000086a      0x286 ./Core/Src/syscalls.o
+ .debug_abbrev  0x0000000000000af0      0x1bf ./Core/Src/sysmem.o
+ .debug_abbrev  0x0000000000000caf      0x14e ./Core/Src/system_stm32f1xx.o
+ .debug_abbrev  0x0000000000000dfd       0x12 ./Core/Startup/startup_stm32f103c6ux.o
+ .debug_abbrev  0x0000000000000e0f      0x1ed ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o
+ .debug_abbrev  0x0000000000000ffc      0x313 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o
+ .debug_abbrev  0x000000000000130f      0x1e8 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
+ .debug_abbrev  0x00000000000014f7      0x152 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_iwdg.o
+ .debug_abbrev  0x0000000000001649      0x273 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
+ .debug_abbrev  0x00000000000018bc      0x25e ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.o
+ .debug_abbrev  0x0000000000001b1a      0x266 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.o
+ .debug_abbrev  0x0000000000001d80      0x2eb ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.o
 
 .debug_aranges  0x0000000000000000      0xce8
  .debug_aranges
