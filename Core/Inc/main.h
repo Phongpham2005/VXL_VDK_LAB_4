@@ -60,6 +60,18 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define Blinking_led_Pin GPIO_PIN_5
 #define Blinking_led_GPIO_Port GPIOA
+#define task_0_5_s_Pin GPIO_PIN_6
+#define task_0_5_s_GPIO_Port GPIOA
+#define task_1_0_s_Pin GPIO_PIN_7
+#define task_1_0_s_GPIO_Port GPIOA
+#define task_1_5_s_Pin GPIO_PIN_8
+#define task_1_5_s_GPIO_Port GPIOA
+#define task_2_0_s_Pin GPIO_PIN_9
+#define task_2_0_s_GPIO_Port GPIOA
+#define task_2_5_s_Pin GPIO_PIN_10
+#define task_2_5_s_GPIO_Port GPIOA
+#define task_one_shot_Pin GPIO_PIN_11
+#define task_one_shot_GPIO_Port GPIOA
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */

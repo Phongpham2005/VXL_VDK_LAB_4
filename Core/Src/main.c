@@ -23,7 +23,6 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "scheduler.h"
-#include <stdio.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -45,8 +44,6 @@ IWDG_HandleTypeDef hiwdg;
 
 TIM_HandleTypeDef htim2;
 
-UART_HandleTypeDef huart1;
-
 /* USER CODE BEGIN PV */
 uint32_t system_tick_count = 0;
 /* USER CODE END PV */
@@ -56,12 +53,9 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_TIM2_Init(void);
 static void MX_IWDG_Init(void);
-static void MX_USART1_UART_Init(void);
 /* USER CODE BEGIN PFP */
-uint32_t get_time(void);
-void UART_Flush(void);
+static void Toggle_LED_Pin(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin, GPIO_PinState *state);
 void Task_Heartbeat_LED(void);
-void Task_Print_Time_10ms(void);
 void Task_One_Shot_Demo(void);
 void Task_0_5s(void);
 void Task_1_0s(void);
@@ -72,77 +66,55 @@ void Task_2_5s(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-// Trả về thời gian hệ thống thực tế tính bằng ms
-uint32_t get_time(void) {
-    return system_tick_count;
-}
-
-// Bộ đệm vòng (Ring Buffer) truyền UART phi chặn (Non-blocking)
-#define UART_TX_BUF_SIZE 512
-static uint8_t uart_tx_buf[UART_TX_BUF_SIZE];
-static volatile uint16_t uart_tx_head = 0;
-static volatile uint16_t uart_tx_tail = 0;
-
-void UART_Flush(void) {
-    while (uart_tx_tail != uart_tx_head) {
-        if (__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TXE)) {
-            huart1.Instance->DR = uart_tx_buf[uart_tx_tail];
-            uart_tx_tail = (uart_tx_tail + 1) % UART_TX_BUF_SIZE;
-        } else {
-            break;
-        }
-    }
-}
-
-// Chuyển hướng hàm printf ghi vào Ring Buffer phi chặn
-int __io_putchar(int ch) {
-    uint16_t next = (uart_tx_head + 1) % UART_TX_BUF_SIZE;
-    while (next == uart_tx_tail) {
-        // Buffer đầy, flush bớt ký tự ra UART
-        UART_Flush();
-    }
-    uart_tx_buf[uart_tx_head] = (uint8_t)ch;
-    uart_tx_head = next;
-    UART_Flush();
-    return ch;
+static void Toggle_LED_Pin(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin, GPIO_PinState *state) {
+    *state = (*state == GPIO_PIN_RESET) ? GPIO_PIN_SET : GPIO_PIN_RESET;
+    HAL_GPIO_WritePin(GPIOx, GPIO_Pin, *state);
 }
 
 void Task_Heartbeat_LED(void) {
     static GPIO_PinState led_state = GPIO_PIN_RESET;
-
-    if (led_state == GPIO_PIN_RESET) {
-        led_state = GPIO_PIN_SET;
-    } else {
-        led_state = GPIO_PIN_RESET;
-    }
-
-    HAL_GPIO_WritePin(Blinking_led_GPIO_Port, Blinking_led_Pin, led_state);
+    Toggle_LED_Pin(Blinking_led_GPIO_Port, Blinking_led_Pin, &led_state);
 }
 
-// 1. Task in ra timestamp mỗi 10ms
-void Task_Print_Time_10ms(void) {
-    printf("Time 10ms: %lu ms\r\n", get_time());
-}
-
-// 2. Task chạy một lần (One-shot) với delay dài (thêm trước khi vào while)
+// Task chay mot lan (One-shot) sau 3s -> dao LED PA11
 void Task_One_Shot_Demo(void) {
-    printf("[ONE-SHOT TASK] Executed at timestamp: %lu ms\r\n", get_time());
+    static GPIO_PinState led_state = GPIO_PIN_RESET;
+    Toggle_LED_Pin(task_one_shot_GPIO_Port, task_one_shot_Pin, &led_state);
 }
 
-// 3. 5 Task định kỳ yêu cầu của Lab 4 (0.5s, 1s, 1.5s, 2s, 2.5s)
-void Task_0_5s(void) { printf("Task 0.5s executed at timestamp: %lu ms\r\n", get_time()); }
-void Task_1_0s(void) { printf("Task 1.0s executed at timestamp: %lu ms\r\n", get_time()); }
-void Task_1_5s(void) { printf("Task 1.5s executed at timestamp: %lu ms\r\n", get_time()); }
-void Task_2_0s(void) { printf("Task 2.0s executed at timestamp: %lu ms\r\n", get_time()); }
-void Task_2_5s(void) { printf("Task 2.5s executed at timestamp: %lu ms\r\n", get_time()); }
+// 5 Task dinh ky yeu cau cua Lab 4 (0.5s, 1s, 1.5s, 2s, 2.5s) -> dao LED PA6..PA10
+void Task_0_5s(void) {
+    static GPIO_PinState led_state = GPIO_PIN_RESET;
+    Toggle_LED_Pin(task_0_5_s_GPIO_Port, task_0_5_s_Pin, &led_state);
+}
 
-// Ngắt định kỳ TIM2 (10ms/lần)
+void Task_1_0s(void) {
+    static GPIO_PinState led_state = GPIO_PIN_RESET;
+    Toggle_LED_Pin(task_1_0_s_GPIO_Port, task_1_0_s_Pin, &led_state);
+}
+
+void Task_1_5s(void) {
+    static GPIO_PinState led_state = GPIO_PIN_RESET;
+    Toggle_LED_Pin(task_1_5_s_GPIO_Port, task_1_5_s_Pin, &led_state);
+}
+
+void Task_2_0s(void) {
+    static GPIO_PinState led_state = GPIO_PIN_RESET;
+    Toggle_LED_Pin(task_2_0_s_GPIO_Port, task_2_0_s_Pin, &led_state);
+}
+
+void Task_2_5s(void) {
+    static GPIO_PinState led_state = GPIO_PIN_RESET;
+    Toggle_LED_Pin(task_2_5_s_GPIO_Port, task_2_5_s_Pin, &led_state);
+}
+
+// Ngat dinh ky TIM2 (10ms/lan)
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
     if (htim->Instance == TIM2) {
         system_tick_count += 10;
         SCH_Update();
 
-        // Refresh (đá) Watchdog định kỳ trong ngắt Timer để tránh hệ thống bị reset
+        // Refresh Watchdog dinh ky trong ngat Timer de tranh he thong bi reset
         HAL_IWDG_Refresh(&hiwdg);
     }
 }
@@ -178,24 +150,20 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM2_Init();
   MX_IWDG_Init();
-  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   // Khởi tạo bộ lập lịch
     SCH_Init();
 
     SCH_Add_Task(Task_Heartbeat_LED, 0, 1000);
-    // Đăng ký Task One-shot (sau 3 giây = 3000ms) để kiểm chứng thực thi đồng thời
+
     SCH_Add_Task(Task_One_Shot_Demo, 3000, 0);
 
-
-    // Đăng ký 5 Task định kỳ theo yêu cầu Lab 4: 0.5s, 1.0s, 1.5s, 2.0s, 2.5s
     SCH_Add_Task(Task_0_5s, 0, 500);
     SCH_Add_Task(Task_1_0s, 10, 1000);
     SCH_Add_Task(Task_1_5s, 20, 1500);
     SCH_Add_Task(Task_2_0s, 30, 2000);
     SCH_Add_Task(Task_2_5s, 40, 2500);
 
-    // Khởi động Timer 2 sau khi đã nạp xong toàn bộ task ban đầu (tránh lệch tick khởi động)
     HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
 
@@ -206,8 +174,6 @@ int main(void)
 	 // Thực thi các tác vụ sẵn sàng trong hàng đợi
 	 SCH_Dispatch_Tasks();
 
-	 // Đẩy dữ liệu từ Ring Buffer ra UART phi chặn
-	 UART_Flush();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -325,39 +291,6 @@ static void MX_TIM2_Init(void)
 }
 
 /**
-  * @brief USART1 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_USART1_UART_Init(void)
-{
-
-  /* USER CODE BEGIN USART1_Init 0 */
-
-  /* USER CODE END USART1_Init 0 */
-
-  /* USER CODE BEGIN USART1_Init 1 */
-
-  /* USER CODE END USART1_Init 1 */
-  huart1.Instance = USART1;
-  huart1.Init.BaudRate = 115200;
-  huart1.Init.WordLength = UART_WORDLENGTH_8B;
-  huart1.Init.StopBits = UART_STOPBITS_1;
-  huart1.Init.Parity = UART_PARITY_NONE;
-  huart1.Init.Mode = UART_MODE_TX_RX;
-  huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
-  huart1.Init.OverSampling = UART_OVERSAMPLING_16;
-  if (HAL_UART_Init(&huart1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN USART1_Init 2 */
-
-  /* USER CODE END USART1_Init 2 */
-
-}
-
-/**
   * @brief GPIO Initialization Function
   * @param None
   * @retval None
@@ -370,14 +303,17 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(Blinking_led_GPIO_Port, Blinking_led_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, Blinking_led_Pin|task_0_5_s_Pin|task_1_0_s_Pin|task_1_5_s_Pin
+                          |task_2_0_s_Pin|task_2_5_s_Pin|task_one_shot_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : Blinking_led_Pin */
-  GPIO_InitStruct.Pin = Blinking_led_Pin;
+  /*Configure GPIO pins : Blinking_led_Pin task_0_5_s_Pin task_1_0_s_Pin task_1_5_s_Pin
+                           task_2_0_s_Pin task_2_5_s_Pin task_one_shot_Pin */
+  GPIO_InitStruct.Pin = Blinking_led_Pin|task_0_5_s_Pin|task_1_0_s_Pin|task_1_5_s_Pin
+                          |task_2_0_s_Pin|task_2_5_s_Pin|task_one_shot_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(Blinking_led_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
 }
 
